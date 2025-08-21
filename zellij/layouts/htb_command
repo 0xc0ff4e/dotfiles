@@ -1,0 +1,9 @@
+#!/bin/bash
+
+if [[ -f $HOME/htb/.env ]];then
+  ip=$(cat $HOME/htb/.env | grep -i ip | cut -d "=" -f2)
+  domain=$(cat $HOME/htb/.env |grep -i domain | cut -d "=" -f2)
+  echo "HTB: $ip $domain"
+else
+  echo "n.A."
+fi

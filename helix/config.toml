@@ -1,0 +1,22 @@
+theme = "onedark"
+
+# Modes
+[keys.insert]
+k = { j =  "normal_mode" }# "kj" to exit insert mode. Experimental now.
+
+[keys.normal]
+C-A-q = ":q!" # Ctrl-Alt-q to quit without saving changes.
+C-A-w = ":w" # Ctr-Alt-s to write. 
+S-down = ["extend_to_line_bounds", "delete_selection", "paste_after"]  # vscode shift+down
+S-up = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]  # vscode shift+up
+
+
+# Minor Modes (Menu)
+[keys.normal."+"]
+t = ":run-shell-command uv run pytest"
+c = "@\"+y"  # +,c to yank|copy selection to system clipboard (paste with Ctrl+Shift+V)  
+y = "@\"*y"  # +,y to yank|copy selection to primary clipboard (paste with Shift+Insert or middle mouse)
+
+[keys.select."+"]
+c = "@\"+y" # copy to system clipboard (paste with Ctrl+Shift+V)  
+y = "@\"*y" # copy to primary clipboard (paste with Shift+Insert or middle mouse)

@@ -1,0 +1,12 @@
+[language-server.astral-ty]
+command = "ty"
+args= ["server"]
+
+[[language]]
+name = "python"
+scope = "source.python"
+auto-format = true
+language-servers = [
+  "ruff",
+  "astral-ty",
+]

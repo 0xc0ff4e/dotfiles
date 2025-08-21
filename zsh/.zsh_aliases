@@ -1,0 +1,83 @@
+### Simple Helpers ### 
+
+function urlencode(){
+  python -c "import urllib.parse; print(urllib.parse.quote_plus(\"$1\"))"
+}
+
+# function docker(){
+#   podman $*
+# }
+
+function urldecode(){
+  python -c "from urllib.parse import unquote; print(unquote(\"$1\"))"
+}
+
+######################
+
+
+### HTB ### 
+
+mkdir -p "$HOME/htb"
+export HTB_ENV="$HOME/htb/.env"
+
+function htb_env(){
+  # Set current HTB Context.
+
+  # Usage:
+  #   unset: rm ~/htb/.env
+  #   set: htb_env
+  #   in other tab/pane: _check_env
+  #
+  # Examples:
+  #   ping $DOMAIN
+  #   netexec smb $IP -d $DOMAIN -u ... -p ... 
+  #   bloodhound-ce-python -d $DOMAIN -ns $IP -dc $DC_HOST
+
+  local ip
+  local domain
+  local dc_host
+  
+  if [[ -f "$HTB_ENV" ]]; then
+    cat "$HTB_ENV"
+    return 0
+  fi
+  
+  echo -n "Enter Box IP: "; read ip
+  echo -n "Enter Box Domain: (eg box.htb) ";read domain
+  echo -n "Enter Box DomainController Hostname / Subdomain: (eg dc01.box.htb) ";read dc_host
+  
+  echo "IP=$ip" > "$HTB_ENV"
+  echo "DOMAIN=$domain" >> "$HTB_ENV"
+  echo "DC_HOST=$dc_host" >> "$HTB_ENV"
+  echo "Saved $HTB_ENV"
+  source "$HTB_ENV"
+
+  # add/update /etc/hosts dns entry
+  if ! grep -q "$domain" /etc/hosts; then
+    # add
+    echo "$ip $dc_host $domain" | sudo tee -a /etc/hosts
+    echo "Entry added to /etc/hosts"
+  elif ! grep -q "$ip" /etc/hosts; then
+    # update
+    sudo sed -i "/$domain/d" /etc/hosts  # delete line
+    echo "$ip $dc_host $domain" | sudo tee -a /etc/hosts
+    echo "Entry updated in /etc/hosts"
+  fi
+}
+
+function _check_env(){  
+  if [[ ! -f  "$HTB_ENV" ]]; then
+    htb_env
+  fi
+
+  if [[ -z "$DOMAIN" ]]; then
+    source "$HTB_ENV"
+  fi
+}
+
+function faketime(){
+ /usr/bin/faketime "$(/usr/sbin/ntpdate -q $DOMAIN | /usr/bin/cut -d ' ' -f 1,2)" $@
+}
+
+alias pwninit='pwninit --template-path ~/.config/pwninit/template.py --template-bin-name elf'
+
