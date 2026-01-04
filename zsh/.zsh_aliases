@@ -80,4 +80,3 @@ function faketime(){
 }
 
 alias pwninit='pwninit --template-path ~/.config/pwninit/template.py --template-bin-name elf'
-

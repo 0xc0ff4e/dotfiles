@@ -1,0 +1,5 @@
+general.import = [
+  # "~/.config/alacritty/catpuccin-mocha.toml",
+  # "~/.config/alacritty/catppuccin-macchiato.toml"
+  "~/.cache/wal/colors--nodim-alacritty.toml"
+]
