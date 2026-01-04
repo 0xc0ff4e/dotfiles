@@ -124,10 +124,11 @@ if [[ ! -d ~/.wallpaper ]]; then
     cp -r ./wallpaper ~/.wallpaper
 fi
 wal -i ~/.wallpaper/volcano.jpg
+cd ~
 echo "=== Done ==="
 
 echo "=== Install some tools ==="
-sudo apt-get install -y flameshot firefox-esr bat fzf
+sudo apt-get install -y flameshot firefox-esr bat fzf openvpn
 echo "=== Done ==="
 
 
@@ -135,3 +136,25 @@ if [[ ! -f ~/.local/bin/burpsuite ]]; then
     echo "=== Manually Install BurpSuite ==="
     echo " Visit https://portswigger.net/burp/documentation/desktop/getting-started/download-and-install"
 fi
+
+# install zellij
+if ! command -v zellij >/dev/null 2>&1; then 
+    curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
+    cargo binstall zellij
+fi
+
+# install helix
+if ! command -v hx >/dev/null 2>&1; then
+    wget https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-x86_64-linux.tar.xz
+    tar -xvf helix-25.07.1-x86_64-linux.tar.xz
+    rm helix-25.07.1-x86_64-linux.tar.xz
+    install helix-25.07.1-x86_64-linux/hx ~/.local/bin
+    mv helix-25.07.1-x86_64-linux/runtime ~/.config/helix
+    rm -r helix-25.07.1-x86_64-linux
+
+    uv tool install ruff
+    uv tool install ty
+fi
+
+# install pentest tools...
+
