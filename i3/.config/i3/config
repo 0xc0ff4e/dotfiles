@@ -227,8 +227,8 @@ default_border none
 # hotkeys to start some gui apps
 # screenshot
 bindsym Print exec flameshot gui
-bindsym $mod+Shift+F1 exec codium
+bindsym $mod+Shift+F1 exec code
 bindsym $mod+Shift+F2 exec firefox
-bindsym $mod+Shift+F3 exec burpsuite
+bindsym $mod+Shift+F3 exec ~/.local/bin/burpsuite
 
 

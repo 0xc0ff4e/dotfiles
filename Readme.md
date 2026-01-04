@@ -1,17 +1,5 @@
-## install
+## install 
 
-install GNU stow.
+clone
 
-
-`stow i3 . `
-
-
-```bash
-git clone <> ~/.dotfiles
-cd ~/.dotfiles
-for p in $(ls .);do
-  stow $p .
-done
-```
-
-reload i3.
+`chmod +x installer.sh && ./installer.sh`
